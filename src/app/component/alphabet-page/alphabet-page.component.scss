@@ -1,0 +1,23 @@
+h1 {
+  margin: 1rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+.alphabet-container {
+  box-sizing: border-box;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: left;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  gap: 0.5rem;
+
+  app-letter {
+    width: 6rem;
+  }
+}

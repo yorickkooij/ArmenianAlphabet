@@ -1,0 +1,16 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Letter } from 'src/app/model/alphabet.model';
+
+@Component({
+  selector: 'app-introduction-exercise',
+  templateUrl: './introduction-exercise.component.html',
+  styleUrls: ['./introduction-exercise.component.scss']
+})
+export class IntroductionExerciseComponent {
+  @Input() letter!: Letter;
+  @Output() exerciseFinished = new EventEmitter();
+
+  onFinishedClicked() {
+    this.exerciseFinished.emit();
+  }
+}
