@@ -1,0 +1,12 @@
+.container {
+  box-sizing: border-box;
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+
+  app-letter {
+    width: 6rem;
+  }
+}

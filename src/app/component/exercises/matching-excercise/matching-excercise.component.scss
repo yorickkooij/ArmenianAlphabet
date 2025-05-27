@@ -1,0 +1,93 @@
+.row {
+  margin: 2rem;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: center;
+  gap: 4rem;
+}
+
+#questions, #answers {
+  display: flex;
+  flex-flow: column nowrap;
+  width: auto;
+}
+.card {
+  display: flex;
+  flex-flow: row nowrap;
+  width: fit-content;
+  height: fit-content;
+  min-width: 4rem;
+  min-height: 4rem;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.5rem;
+  margin: 0.5rem;
+  border: 1px solid black;
+  border-radius: 1rem;
+  background-color: #333;
+  color: white;
+  font-size: large;
+  user-select: none;
+  cursor: pointer;
+  transition: background-color 200ms ease-in-out;
+
+  p {
+    margin: 0;
+    padding: 0;
+  }
+  &.letter{
+    font-size: 1.8rem;
+  }
+  &.finished {
+    animation-name: blink-green;
+    animation-duration: 1s;
+    background-color: #111;
+    color: #333;
+    cursor: default;
+  }
+  &.error {
+    animation-name: blink-red;
+    animation-duration: 1s;
+    background-color: #333;
+  }
+  &.clicked {
+    background-color: #666;
+  }
+}
+@keyframes blink-green {
+  0% {
+    background-color: #666;
+  }
+  33% {
+    background-color: green;
+  }
+  66% {
+    background-color: green;
+  }
+  100% {
+    background-color: #111;
+    color: #333
+  }
+}
+@keyframes blink-red {
+  0% {
+    background-color: #666;
+  }
+  33% {
+    background-color: red;
+  }
+  66%,
+  100% {
+    background-color: #333;
+  }
+}
+
+.succes-message {
+  font-size: large;
+  color: lightgreen;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 1rem;
+}
