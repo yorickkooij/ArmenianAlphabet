@@ -12,7 +12,6 @@ export class AppComponent {
   state$: Observable<ExerciseState>;
   exerciseType = ExerciseType;
   array = Array;
-  // public exerciseWords = themes.find(list => list.theme === 'Colors')?.list ?? this.excerciseLetters;
 
   constructor(private readonly store: Store<{state: ExerciseState}>){
     this.state$ = store.select('state');
