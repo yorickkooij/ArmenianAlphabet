@@ -5,8 +5,7 @@ import {ExerciseStore, LetterState, maxTimesLearned} from '../../state/exercise.
 @Component({
     selector: 'app-letter',
     templateUrl: './letter.component.html',
-    styleUrls: ['./letter.component.css'],
-    standalone: false
+    styleUrls: ['./letter.component.css']
 })
 export class LetterComponent {
   @Input() letter!: Letter;

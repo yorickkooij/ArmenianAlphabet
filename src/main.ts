@@ -1,10 +1,12 @@
-import { enableProdMode } from '@angular/core';
-import { platformBrowser } from "@angular/platform-browser";
-import { AppModule } from './app/app.module';
+import {enableProdMode, provideZonelessChangeDetection} from '@angular/core';
+import {bootstrapApplication} from "@angular/platform-browser";
 import { environment } from './environments/environment';
+import {AppComponent} from "./app/app.component";
 
 if (environment.production) {
   enableProdMode();
 }
-
-platformBrowser().bootstrapModule(AppModule)
+bootstrapApplication(
+  AppComponent,
+  {providers: [provideZonelessChangeDetection()]}
+).catch(err => console.log(err));

@@ -2,10 +2,8 @@
 
 import 'zone.js/testing';
 import { getTestBed } from '@angular/core/testing';
-import {
-  BrowserDynamicTestingModule,
-  platformBrowserDynamicTesting
-} from '@angular/platform-browser-dynamic/testing';
+import {BrowserTestingModule} from "@angular/platform-browser/testing";
+import {platformBrowser} from "@angular/platform-browser";
 
 declare const require: {
   context(path: string, deep?: boolean, filter?: RegExp): {
@@ -16,8 +14,8 @@ declare const require: {
 
 // First, initialize the Angular testing environment.
 getTestBed().initTestEnvironment(
-  BrowserDynamicTestingModule,
-  platformBrowserDynamicTesting(),
+  BrowserTestingModule,
+  platformBrowser()
 );
 
 // Then we find all the tests.

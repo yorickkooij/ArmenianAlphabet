@@ -4,11 +4,10 @@ import { Word } from '../../../model/wordlist.model';
 
 @Component({
     selector: 'app-matching-excercise',
-    templateUrl: './matching-excercise.component.html',
-    styleUrls: ['./matching-excercise.component.scss'],
-    standalone: false
+    templateUrl: './matching-excercise.html',
+    styleUrls: ['./matching-excercise.scss']
 })
-export class MatchingExcerciseComponent<T extends Letter | Word> implements OnInit {
+export class MatchingExcercise<T extends Letter | Word> implements OnInit {
 
   @Input() questions: T[] = [];
   @Input() matchCapitals = false;
