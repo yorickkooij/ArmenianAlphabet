@@ -1,26 +1,29 @@
-<ng-container *ngIf="state$ | async as s" >
-
-  <ng-container *ngIf="s.currentExercise.length; else overview">
+@if (state$ | async; as s) {
+  @if (s.currentExercise.length) {
     <p>Oefening {{s.currentPage + 1}} van {{s.currentExercise.length}}</p>
-    <ng-container *ngIf="s.currentExercise[s.currentPage] as e" [ngSwitch]="e.type">
-      <!-- unnecessary array conversions to please the compiler -->
-      <app-introduction-exercise *ngSwitchCase="exerciseType.IntroduceLetter"
-          [letter]="array.isArray(e.letters)?e.letters[0]:e.letters"
+    @if (s.currentExercise[s.currentPage]; as e) {
+      @switch (e.type) {
+        <!-- unnecessary array conversions to please the compiler -->
+        @case (exerciseType.IntroduceLetter) {
+          <app-introduction-exercise
+            [letter]="array.isArray(e.letters)?e.letters[0]:e.letters"
           (exerciseFinished)="onExerciseFinished()"></app-introduction-exercise>
-      <app-matching-excercise *ngSwitchDefault
-          [questions]="array.isArray(e.letters)?e.letters:[e.letters]"
-          [matchCapitals]="e.type === exerciseType.MatchCapitals"
+        }
+        @default {
+          <app-matching-excercise
+            [questions]="array.isArray(e.letters)?e.letters:[e.letters]"
+            [matchCapitals]="e.type === exerciseType.MatchCapitals"
           (exerciseFinished)="onExerciseFinished()"></app-matching-excercise>
-    </ng-container>
+        }
+      }
+    }
     <button (click)="onMenuButtonClicked()">Oefening afbreken</button>
-  </ng-container>
+  } @else {
+    <app-alphabet-page></app-alphabet-page>
+    <div class="row">
+      <button (click)="onStartButtonClicked()">Begin oefening</button>
+      <button (click)="onResetButtonClicked()">Voortgang resetten</button>
+    </div>
+  }
+}
 
-</ng-container>
-
-<ng-template #overview>
-  <app-alphabet-page></app-alphabet-page>
-  <div class="row">
-    <button (click)="onStartButtonClicked()">Begin oefening</button>
-    <button (click)="onResetButtonClicked()">Voortgang resetten</button>
-  </div>
-</ng-template>

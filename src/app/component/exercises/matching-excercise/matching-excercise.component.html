@@ -1,32 +1,44 @@
-<h1 *ngIf="letterQuestions && matchCapitals">Match de kleine letters met de hoofdletters</h1>
-<h1 *ngIf="letterQuestions && !matchCapitals">Match de letters met de uitspraak</h1>
-<h1 *ngIf="!letterQuestions">Match de woorden met de fonetische uitspraak</h1>
+@if (letterQuestions && matchCapitals) {
+  <h1>Match de kleine letters met de hoofdletters</h1>
+}
+@if (letterQuestions && !matchCapitals) {
+  <h1>Match de letters met de uitspraak</h1>
+}
+@if (!letterQuestions) {
+  <h1>Match de woorden met de fonetische uitspraak</h1>
+}
 
 <div class="row">
   <div id="questions">
-    <div class="card" *ngFor = "let question of questions; let i = index"
-    [style.order]="questionShuffle[i]"
-    [class.letter]="letterQuestions"
-    [class.clicked]="clickedQuestion === question"
-    [class.error]="i===lastError?.first"
-    [class.finished]="finishedQuestions.includes(question)"
-    (click)="onQuestionClicked(question)"
-    (keydown.enter)="onQuestionClicked(question)">
-      <p>{{questionPart(question)}}</p>
-    </div>
+    @for (question of questions; track question; let i = $index) {
+      <div class="card"
+        [style.order]="questionShuffle[i]"
+        [class.letter]="letterQuestions"
+        [class.clicked]="clickedQuestion === question"
+        [class.error]="i===lastError?.first"
+        [class.finished]="finishedQuestions.includes(question)"
+        (click)="onQuestionClicked(question)"
+        (keydown.enter)="onQuestionClicked(question)">
+        <p>{{questionPart(question)}}</p>
+      </div>
+    }
   </div>
   <div id="answers">
-    <div class="card" *ngFor = "let question of questions; let i = index"
-    [style.order]="answerShuffle[i]"
-    [class.letter]="letterQuestions"
-    [class.clicked]="clickedAnswer === question"
-    [class.error]="i===lastError?.second"
-    [class.finished]="finishedQuestions.includes(question)"
-    (click)="onAnswerClicked(question)"
-    (keydown.enter)="onAnswerClicked(question)">
-      <p>{{answerPart(question)}}</p>
-    </div>
+    @for (question of questions; track question; let i = $index) {
+      <div class="card"
+        [style.order]="answerShuffle[i]"
+        [class.letter]="letterQuestions"
+        [class.clicked]="clickedAnswer === question"
+        [class.error]="i===lastError?.second"
+        [class.finished]="finishedQuestions.includes(question)"
+        (click)="onAnswerClicked(question)"
+        (keydown.enter)="onAnswerClicked(question)">
+        <p>{{answerPart(question)}}</p>
+      </div>
+    }
   </div>
 </div>
 <p class="succes-message">{{succesMessage}}</p>
-<button *ngIf="isFinished()" (click)="onFinishedClicked()">Verder</button>
+@if (isFinished()) {
+  <button (click)="onFinishedClicked()">Verder</button>
+}

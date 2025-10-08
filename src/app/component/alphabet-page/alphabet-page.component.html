@@ -1,5 +1,7 @@
 <h1>Het Armeense alfabet</h1>
 <div class="alphabet-container" [style.width]="maxWidth">
-  <app-letter [letter]="letter" *ngFor="let letter of alphabet"></app-letter>
+  @for (letter of alphabet; track letter) {
+    <app-letter [letter]="letter"></app-letter>
+  }
 </div>
 

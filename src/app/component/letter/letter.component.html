@@ -1,9 +1,9 @@
-<ng-container *ngIf="state$ | async as s" >
+@if (state$ | async; as s) {
   <div class="letter-container" [class.golden]="s.timesLearned >= maxprogress" title="{{letter.explanation}}">
     <p class="title" [class.underlined]="!!letter.explanation">{{letter.name}}</p>
     <p class="letter">{{letter.uppercase + ' - ' + letter.lowercase}}</p>
     <p class="letter">{{letter.latin}}</p>
     <div class="progress-bar"><div [style.width]="(100/maxprogress)*s.timesLearned + '%'"></div></div>
   </div>
-</ng-container>
+}
 
