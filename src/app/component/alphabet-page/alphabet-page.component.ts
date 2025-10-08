@@ -2,9 +2,10 @@ import {Component, HostListener, OnInit } from '@angular/core';
 import { armenianAlphabet } from 'src/app/model/alphabet.model';
 
 @Component({
-  selector: 'app-alphabet-page',
-  templateUrl: './alphabet-page.component.html',
-  styleUrls: ['./alphabet-page.component.scss'],
+    selector: 'app-alphabet-page',
+    templateUrl: './alphabet-page.component.html',
+    styleUrls: ['./alphabet-page.component.scss'],
+    standalone: false
 })
 export class AlphabetPageComponent implements OnInit {
 

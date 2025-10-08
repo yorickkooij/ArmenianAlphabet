@@ -3,9 +3,10 @@ import { Letter, armenianAlphabet } from 'src/app/model/alphabet.model';
 import { Word } from 'src/app/model/wordlist.model';
 
 @Component({
-  selector: 'app-matching-excercise',
-  templateUrl: './matching-excercise.component.html',
-  styleUrls: ['./matching-excercise.component.scss']
+    selector: 'app-matching-excercise',
+    templateUrl: './matching-excercise.component.html',
+    styleUrls: ['./matching-excercise.component.scss'],
+    standalone: false
 })
 export class MatchingExcerciseComponent<T extends Letter | Word> implements OnInit {
 

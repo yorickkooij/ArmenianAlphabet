@@ -5,9 +5,10 @@ import { Letter } from 'src/app/model/alphabet.model';
 import { ExerciseState, maxTimesLearned } from 'src/app/state/exercise.state';
 
 @Component({
-  selector: 'app-letter',
-  templateUrl: './letter.component.html',
-  styleUrls: ['./letter.component.css'],
+    selector: 'app-letter',
+    templateUrl: './letter.component.html',
+    styleUrls: ['./letter.component.css'],
+    standalone: false
 })
 export class LetterComponent {
   @Input() letter!: Letter;
