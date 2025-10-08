@@ -44,7 +44,7 @@ export const ExerciseStore = signalStore(
       resetApp: () => patchState(store, () => initialState)
     })
   ),
-  withStorage('appState', () => sessionStorage)
+  withStorage('appState', () => localStorage)
 );
 
 function startExerciseState(state: ExerciseState): ExerciseState {

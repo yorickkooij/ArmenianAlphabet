@@ -17,7 +17,7 @@
     "lib": [
       "ES2022",
       "DOM"
-    ]
+    ],
   },
   "angularCompilerOptions": {
     "strictInjectionParameters": true,
