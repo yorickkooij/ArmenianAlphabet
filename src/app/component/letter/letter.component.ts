@@ -1,8 +1,6 @@
-import { Component, Input } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { Observable, map } from 'rxjs';
-import { Letter } from 'src/app/model/alphabet.model';
-import { ExerciseState, maxTimesLearned } from 'src/app/state/exercise.state';
+import {Component, computed, inject, Input, Signal} from '@angular/core';
+import { Letter } from '../../model/alphabet.model';
+import {ExerciseStore, LetterState, maxTimesLearned} from '../../state/exercise.state';
 
 @Component({
     selector: 'app-letter',
@@ -12,11 +10,9 @@ import { ExerciseState, maxTimesLearned } from 'src/app/state/exercise.state';
 })
 export class LetterComponent {
   @Input() letter!: Letter;
-  state$: Observable<{letter?: Letter, timesLearned: number}>;
-  maxprogress = maxTimesLearned;
-
-  constructor(private readonly store: Store<{state: ExerciseState}>){
-    this.state$ = store.select('state').pipe(
-      map(s => (s.learningState.find(l => l.letter.lowercase === this.letter.lowercase) || { letter: this.letter, timesLearned: 0})));
-  }
+  private readonly store = inject(ExerciseStore);
+  protected readonly state$: Signal<LetterState> = computed(() =>
+    this.store.learningState().find(l => l.letter.lowercase === this.letter.lowercase) || { letter: this.letter, timesLearned: 0}
+  );
+  protected maxTimesLearned = maxTimesLearned;
 }

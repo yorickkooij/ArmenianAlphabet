@@ -1,6 +1,6 @@
 import { OnInit, Component, EventEmitter, Input, Output } from '@angular/core';
-import { Letter, armenianAlphabet } from 'src/app/model/alphabet.model';
-import { Word } from 'src/app/model/wordlist.model';
+import { Letter, armenianAlphabet } from '../../../model/alphabet.model';
+import { Word } from '../../../model/wordlist.model';
 
 @Component({
     selector: 'app-matching-excercise',

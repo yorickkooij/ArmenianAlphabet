@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Letter } from 'src/app/model/alphabet.model';
+import { Letter } from '../../../model/alphabet.model';
 
 @Component({
     selector: 'app-introduction-exercise',

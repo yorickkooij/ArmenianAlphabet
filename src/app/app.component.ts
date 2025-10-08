@@ -1,7 +1,5 @@
-import { Component } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { ExerciseState, ExerciseType, exerciseStart, questionFinished, resetApp, returnToMenu } from './state/exercise.state';
-import { Observable } from 'rxjs';
+import {Component, inject} from '@angular/core';
+import {ExerciseStore, ExerciseType} from './state/exercise.state';
 
 @Component({
     selector: 'app-root',
@@ -10,31 +8,28 @@ import { Observable } from 'rxjs';
     standalone: false
 })
 export class AppComponent {
-  state$: Observable<ExerciseState>;
+  protected readonly store = inject(ExerciseStore);
   exerciseType = ExerciseType;
   array = Array;
 
-  constructor(private readonly store: Store<{state: ExerciseState}>){
-    this.state$ = store.select('state');
-  }
 
   public onStartButtonClicked() {
-    this.store.dispatch(exerciseStart());
+    this.store.exerciseStart();
   }
 
   public onExerciseFinished() {
-    this.store.dispatch(questionFinished());
+    this.store.questionFinished();
   }
 
   public onMenuButtonClicked() {
     if (confirm('Weet je zeker dat je de oefening wilt afbreken?')) {
-      this.store.dispatch(returnToMenu());
+      this.store.returnToMenu();
     }
   }
 
   public onResetButtonClicked() {
     if (confirm('Weet je zeker dat je je voorgang wilt resetten?')) {
-      this.store.dispatch(resetApp());
+      this.store.resetApp();
     }
   }
 }

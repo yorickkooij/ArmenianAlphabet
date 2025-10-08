@@ -1,29 +1,31 @@
-@if (state$ | async; as s) {
-  @if (s.currentExercise.length) {
-    <p>Oefening {{s.currentPage + 1}} van {{s.currentExercise.length}}</p>
-    @if (s.currentExercise[s.currentPage]; as e) {
-      @switch (e.type) {
-        <!-- unnecessary array conversions to please the compiler -->
-        @case (exerciseType.IntroduceLetter) {
-          <app-introduction-exercise
-            [letter]="array.isArray(e.letters)?e.letters[0]:e.letters"
+@let currentExercise = store.currentExercise();
+@let currentPage = store.currentPage();
+@let exercisePage = currentExercise?.[currentPage];
+
+@if (currentExercise?.length) {
+  <p>Oefening {{ currentPage + 1 }} van {{ currentExercise.length }}</p>
+  @if (exercisePage) {
+    @switch (exercisePage.type) {
+      <!-- unnecessary array conversions to please the compiler -->
+      @case (exerciseType.IntroduceLetter) {
+        <app-introduction-exercise
+          [letter]="array.isArray(exercisePage.letters) ? exercisePage.letters[0] : exercisePage.letters"
           (exerciseFinished)="onExerciseFinished()"></app-introduction-exercise>
-        }
-        @default {
-          <app-matching-excercise
-            [questions]="array.isArray(e.letters)?e.letters:[e.letters]"
-            [matchCapitals]="e.type === exerciseType.MatchCapitals"
+      }
+      @default {
+        <app-matching-excercise
+          [questions]="array.isArray(exercisePage.letters) ? exercisePage.letters : [exercisePage.letters]"
+          [matchCapitals]="exercisePage.type === exerciseType.MatchCapitals"
           (exerciseFinished)="onExerciseFinished()"></app-matching-excercise>
-        }
       }
     }
-    <button (click)="onMenuButtonClicked()">Oefening afbreken</button>
-  } @else {
-    <app-alphabet-page></app-alphabet-page>
-    <div class="row">
-      <button (click)="onStartButtonClicked()">Begin oefening</button>
-      <button (click)="onResetButtonClicked()">Voortgang resetten</button>
-    </div>
   }
+  <button (click)="onMenuButtonClicked()">Oefening afbreken</button>
+} @else {
+  <app-alphabet-page></app-alphabet-page>
+  <div class="row">
+    <button (click)="onStartButtonClicked()">Begin oefening</button>
+    <button (click)="onResetButtonClicked()">Voortgang resetten</button>
+  </div>
 }
 

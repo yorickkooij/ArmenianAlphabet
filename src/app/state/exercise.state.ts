@@ -1,5 +1,6 @@
 import { Letter, armenianAlphabet, randomLetters } from "../model/alphabet.model"
-import { createReducer,  createAction, on } from '@ngrx/store';
+import {signalStore, withState, withMethods, patchState} from '@ngrx/signals';
+import {withStorage} from "@larscom/ngrx-signals-storage";
 
 export const maxTimesLearned = 4;
 
@@ -24,26 +25,26 @@ export type ExerciseState = {
 }
 
 // Initial app state
-export const initialState: ExerciseState = {
+const initialState: ExerciseState = {
   learningState: armenianAlphabet.map(letter => ({letter, timesLearned: 0})),
   currentLetters: [],
   currentExercise: [],
   currentPage: 0
 }
 
-// Actions
-export const exerciseStart = createAction("[Exercise Component] Exercise Start");
-export const questionFinished = createAction("[Exercise Component] Question Finished");
-export const returnToMenu = createAction("[Exercise Component] Exercise Aborted");
-export const resetApp = createAction("[Exercise Component] Reset App");
-
-// Reducer, binds actions to functions
-export const exerciseReducer = createReducer(
-  initialState,
-  on(exerciseStart, startExerciseState),
-  on(questionFinished, finishedExerciseState),
-  on(returnToMenu, state => ({...state, currentLetters: [], currentExercise: [], currentPage: 0})),
-  on(resetApp, () => initialState)
+// Signal Store
+export const ExerciseStore = signalStore(
+  { providedIn: 'root' },
+  withState<ExerciseState>(initialState),
+  withMethods(
+    store => ({
+      exerciseStart: () => patchState(store, startExerciseState),
+      questionFinished: () => patchState(store, finishedExerciseState),
+      returnToMenu: () => patchState(store, abortExerciseState),
+      resetApp: () => patchState(store, () => initialState)
+    })
+  ),
+  withStorage('appState', () => sessionStorage)
 );
 
 function startExerciseState(state: ExerciseState): ExerciseState {
@@ -91,6 +92,10 @@ function finishedExerciseState(state: ExerciseState): ExerciseState {
     ...initialState,
     learningState: [...oldLetterStates, ...newLetterStates],
   }
+}
+
+function abortExerciseState(state: ExerciseState): ExerciseState {
+  return {...state, currentLetters: [], currentExercise: [], currentPage: 0}
 }
 
 // Helper functions

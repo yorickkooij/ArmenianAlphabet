@@ -1,5 +1,5 @@
 import {Component, HostListener, OnInit } from '@angular/core';
-import { armenianAlphabet } from 'src/app/model/alphabet.model';
+import { armenianAlphabet } from '../../model/alphabet.model';
 
 @Component({
     selector: 'app-alphabet-page',
@@ -12,7 +12,6 @@ export class AlphabetPageComponent implements OnInit {
   public alphabet = armenianAlphabet;
   maxWidth = "32rem";
 
-
   ngOnInit(): void {
     this.onResize();
   }
@@ -23,15 +22,11 @@ export class AlphabetPageComponent implements OnInit {
   }
 
   getMaxWidth(): string {
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
     const letter = rem * 6.5;
     let maxwidth = window.innerWidth - (1.5 * rem);
-    console.log(rem, letter, maxwidth);
     maxwidth = maxwidth - (maxwidth % letter) + 0.5*rem;
-
     maxwidth = Math.min(maxwidth, letter * 10 + 0.5 * rem);
-
-    console.log(maxwidth);
     return `${maxwidth}px`;
   }
 
