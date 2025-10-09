@@ -50,6 +50,5 @@ export const armenianAlphabet: Alphabet = [
   { lowercase: 'և', uppercase: 'և', name: 'Yew', latin: 'ew' },
 ]
 export function randomLetters(n: number, a: Alphabet = armenianAlphabet) {
-  const shuffled = Array.from(a).sort(() => 0.5 - Math.random());
-  return shuffled.slice(0, n);
+  return a.sort(() => 0.5 - Math.random()).slice(0, n);
 }
