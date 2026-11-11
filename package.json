@@ -2,22 +2,22 @@
   "name": "armenian-alphabet",
   "version": "0.0.0",
   "scripts": {
-    "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build --configuration production",
-    "watch": "ng build --watch --configuration development"
+    "ng": "npx -y @angular/cli@20",
+    "start": "architect armenian-alphabet:serve",
+    "build": "architect armenian-alphabet:build:production",
+    "watch": "architect armenian-alphabet:build:development --watch"
   },
   "private": true,
   "dependencies": {
     "@angular/core": "^20.3.3",
     "@angular/platform-browser": "^20.3.3",
-    "@ngrx/signals": "^20.0.1",
-    "@larscom/ngrx-signals-storage": "4.0.2"
+    "@larscom/ngrx-signals-storage": "4.0.2",
+    "@ngrx/signals": "^20.0.1"
   },
   "devDependencies": {
-    "@angular/compiler": "^20.3.3",
+    "@angular-devkit/architect-cli": "^0.2003.42",
     "@angular/build": "^20.3.5",
-    "@angular/cli": "^20.3.5",
+    "@angular/compiler": "^20.3.3",
     "@angular/compiler-cli": "^20.3.3",
     "typescript": "^5.9.3"
   }
