@@ -1,38 +1,34 @@
-@if (letterQuestions && matchCapitals) {
+@if (matchCapitals) {
   <h1>Match de kleine letters met de hoofdletters</h1>
-}
-@if (letterQuestions && !matchCapitals) {
+} @else {
   <h1>Match de letters met de uitspraak</h1>
-}
-@if (!letterQuestions) {
-  <h1>Match de woorden met de fonetische uitspraak</h1>
 }
 
 <div class="row">
   <div id="questions">
     @for (question of questions; track question; let i = $index) {
-      <div class="card"
+      <div class="card letter" tabindex="0" role="button"
         [style.order]="questionShuffle[i]"
-        [class.letter]="letterQuestions"
         [class.clicked]="clickedQuestion === question"
         [class.error]="i===lastError?.first"
         [class.finished]="finishedQuestions.includes(question)"
         (click)="onQuestionClicked(question)"
-        (keydown.enter)="onQuestionClicked(question)">
-        <p>{{questionPart(question)}}</p>
+        (keydown.enter)="onQuestionClicked(question)"
+        (keydown.space)="$event.preventDefault(); onQuestionClicked(question)">
+        <p>{{question.lowercase}}</p>
       </div>
     }
   </div>
   <div id="answers">
     @for (question of questions; track question; let i = $index) {
-      <div class="card"
+      <div class="card letter" tabindex="0" role="button"
         [style.order]="answerShuffle[i]"
-        [class.letter]="letterQuestions"
         [class.clicked]="clickedAnswer === question"
         [class.error]="i===lastError?.second"
         [class.finished]="finishedQuestions.includes(question)"
         (click)="onAnswerClicked(question)"
-        (keydown.enter)="onAnswerClicked(question)">
+        (keydown.enter)="onAnswerClicked(question)"
+        (keydown.space)="$event.preventDefault(); onAnswerClicked(question)">
         <p>{{answerPart(question)}}</p>
       </div>
     }

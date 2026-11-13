@@ -25,7 +25,7 @@ export type ExerciseState = {
 }
 
 // Initial app state
-const initialState: ExerciseState = {
+export const initialState: ExerciseState = {
   learningState: armenianAlphabet.map(letter => ({letter, timesLearned: 0})),
   currentLetters: [],
   currentExercise: [],
@@ -47,7 +47,7 @@ export const ExerciseStore = signalStore(
   withStorage('appState', () => localStorage)
 );
 
-function startExerciseState(state: ExerciseState): ExerciseState {
+export function startExerciseState(state: ExerciseState): ExerciseState {
   // Don't start when the last exercise was not finished properly.
   if (state.currentLetters.length || state.currentExercise.length || state.currentPage) {
     console.error('Could not start exercise, current state:', state);
@@ -71,7 +71,7 @@ function startExerciseState(state: ExerciseState): ExerciseState {
   return {...newState, currentPage: 0};
 }
 
-function finishedExerciseState(state: ExerciseState): ExerciseState {
+export function finishedExerciseState(state: ExerciseState): ExerciseState {
   // Don't finish when the last exercise was not finished properly.
   if (state.currentPage < (state.currentExercise.length - 1)) {
     return {...state, currentPage: state.currentPage + 1};

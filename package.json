@@ -5,7 +5,8 @@
     "ng": "npx -y @angular/cli@20",
     "start": "architect armenian-alphabet:serve",
     "build": "architect armenian-alphabet:build:production",
-    "watch": "architect armenian-alphabet:build:development --watch"
+    "watch": "architect armenian-alphabet:build:development --watch",
+    "test": "esbuild test/exercise.state.test.mjs --bundle --platform=node --format=esm --packages=external --log-level=warning --outfile=dist/test/exercise.state.test.mjs && node --test dist/test/exercise.state.test.mjs"
   },
   "private": true,
   "dependencies": {
