@@ -11,7 +11,7 @@ export class LetterComponent {
   @Input() letter!: Letter;
   private readonly store = inject(ExerciseStore);
   protected readonly state$: Signal<LetterState> = computed(() =>
-    this.store.learningState().find(l => l.letter.lowercase === this.letter.lowercase) || { letter: this.letter, timesLearned: 0}
+    this.store.learningState().find(l => l.letter.name === this.letter.name) || { letter: this.letter, timesLearned: 0}
   );
   protected maxTimesLearned = maxTimesLearned;
 }

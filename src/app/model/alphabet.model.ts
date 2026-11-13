@@ -15,7 +15,7 @@ export const armenianAlphabet: Alphabet = [
   { lowercase: 'ե', uppercase: 'Ե', name: 'Yech', latin: 'e', explanation: 'Als in bed.'},
   { lowercase: 'զ', uppercase: 'Զ', name: 'Za', latin: 'z' },
   { lowercase: 'է', uppercase: 'Է', name: 'E', latin: 'ē', explanation: 'Als in zee.'},
-  { lowercase: '7', uppercase: 'Ը', name: 'Et', latin: 'ə', explanation: 'Als in bus.' },
+  { lowercase: 'ը', uppercase: 'Ը', name: 'Et', latin: 'ə', explanation: 'Als in bus.' },
   { lowercase: 'թ', uppercase: 'Թ', name: 'To', latin: 'th' },
   { lowercase: 'ժ', uppercase: 'Ժ', name: 'Že', latin: 'zh' },
   { lowercase: 'ի', uppercase: 'Ի', name: 'Ini', latin: 'i' },
@@ -35,7 +35,7 @@ export const armenianAlphabet: Alphabet = [
   { lowercase: 'չ', uppercase: 'Չ', name: 'Cha', latin: 'č' },
   { lowercase: 'պ', uppercase: 'Պ', name: 'Pe', latin: 'p' },
   { lowercase: 'ջ', uppercase: 'Ջ', name: 'Je', latin: 'jh' },
-  { lowercase: 'ռ', uppercase: 'Ռ', name: 'Ra', latin: 'r' },
+  { lowercase: 'ռ', uppercase: 'Ռ', name: 'Ra', latin: 'rr', explanation: 'Gerolde r.' },
   { lowercase: 'ս', uppercase: 'Ս', name: 'Seh', latin: 's' },
   { lowercase: 'վ', uppercase: 'Վ', name: 'Vev', latin: 'v' },
   { lowercase: 'տ', uppercase: 'Տ', name: 'Tyun', latin: 't' },
@@ -49,6 +49,12 @@ export const armenianAlphabet: Alphabet = [
   { lowercase: 'ֆ', uppercase: 'Ֆ', name: 'Fe', latin: 'f' },
   { lowercase: 'և', uppercase: 'և', name: 'Yew', latin: 'ew' },
 ]
-export function randomLetters(n: number, a: Alphabet = armenianAlphabet) {
-  return a.sort(() => 0.5 - Math.random()).slice(0, n);
+// Fisher-Yates on a copy: every order is equally likely and the input is untouched.
+export function shuffle<T>(items: readonly T[]): T[] {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
 }

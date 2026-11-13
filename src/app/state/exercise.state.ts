@@ -1,4 +1,4 @@
-import { Letter, armenianAlphabet, randomLetters } from "../model/alphabet.model"
+import { Letter, armenianAlphabet, shuffle } from "../model/alphabet.model"
 import {signalStore, withState, withMethods, patchState} from '@ngrx/signals';
 import {withStorage} from "@larscom/ngrx-signals-storage";
 
@@ -59,9 +59,7 @@ function startExerciseState(state: ExerciseState): ExerciseState {
 
   // Create some exercises, starting with introducing unknown letters
   newState.currentExercise = newState.currentLetters.filter(
-    letter => state.learningState.find(
-      letterState => letterState.letter === letter && letterState.timesLearned === 0
-    )
+    letter => timesLearned(state, letter) === 0
   ).map(
     neverLearnedLetter => ({type: ExerciseType.IntroduceLetter, letters: neverLearnedLetter})
   );
@@ -79,7 +77,7 @@ function finishedExerciseState(state: ExerciseState): ExerciseState {
     return {...state, currentPage: state.currentPage + 1};
   }
   const includesLetter =
-    (letterState: LetterState) => state.currentLetters.includes(letterState.letter);
+    (letterState: LetterState) => state.currentLetters.some(l => l.name === letterState.letter.name);
   // Update the amount of times learned for the letters in the current exercise
   const oldLetterStates = state.learningState.filter(
     letterState => !includesLetter(letterState)
@@ -100,18 +98,14 @@ function abortExerciseState(state: ExerciseState): ExerciseState {
 
 // Helper functions
 
+// Match by name: saved state holds JSON copies of letters, never the same objects as armenianAlphabet.
+function timesLearned(state: ExerciseState, letter: Letter): number {
+  return state.learningState.find(l => l.letter.name === letter.name)?.timesLearned ?? 0;
+}
+
+// Letters still to learn first, topped up with learned ones. Always returns armenianAlphabet objects.
 function pickLettersToLearn(state: ExerciseState, n: number): Letter[] {
-  const lettersToLearn = state.learningState.filter( l => l.timesLearned < maxTimesLearned);
-  if (n > armenianAlphabet.length) {
-    n = armenianAlphabet.length;
-  }
-  if (lettersToLearn.length < n) {
-    const extraLetters = randomLetters(
-      5 - lettersToLearn.length,
-      armenianAlphabet.filter(l => lettersToLearn.findIndex(x => x.letter === l) < 0)
-    );
-    return [...extraLetters, ...lettersToLearn.map(l => l.letter)];
-  } else {
-    return randomLetters(5, lettersToLearn.map(l => l.letter))
-  }
+  const toLearn = armenianAlphabet.filter(l => timesLearned(state, l) < maxTimesLearned);
+  const learned = armenianAlphabet.filter(l => !toLearn.includes(l));
+  return [...shuffle(toLearn), ...shuffle(learned)].slice(0, n);
 }

@@ -1,5 +1,5 @@
 import { OnInit, Component, EventEmitter, Input, Output } from '@angular/core';
-import { Letter, armenianAlphabet } from '../../../model/alphabet.model';
+import { Letter, armenianAlphabet, shuffle } from '../../../model/alphabet.model';
 import { Word } from '../../../model/wordlist.model';
 
 @Component({
@@ -36,11 +36,7 @@ export class MatchingExcercise<T extends Letter | Word> implements OnInit {
   }
 
   private shuffledNumbers(size: number) {
-    const indices: number[] = [];
-    for (let i = 0; i < size; i++) {
-      indices.push(i);
-    }
-    return indices.sort(() => Math.random() - 0.5);
+    return shuffle([...Array(size).keys()]);
   }
 
   public questionPart(q: T) {
