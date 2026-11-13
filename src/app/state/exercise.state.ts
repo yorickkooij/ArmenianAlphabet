@@ -1,6 +1,8 @@
 import { Letter, armenianAlphabet, shuffle } from "../model/alphabet.model"
-import {signalStore, withState, withMethods, patchState} from '@ngrx/signals';
-import {withStorage} from "@larscom/ngrx-signals-storage";
+import {effect} from '@angular/core';
+import {signalStore, withState, withMethods, withHooks, patchState, getState} from '@ngrx/signals';
+
+const storageKey = 'appState';
 
 export const maxTimesLearned = 4;
 
@@ -12,15 +14,15 @@ export enum ExerciseType {
 export type LetterState = {letter: Letter, timesLearned: number}
 export type LearningState = LetterState[];
 
-export type ExercisePage<T extends ExerciseType> = {
-  type: T
-  letters: T extends ExerciseType.IntroduceLetter ? Letter : Letter[]
+export type ExercisePage = {
+  type: ExerciseType
+  letters: Letter[]
 }
 
 export type ExerciseState = {
   learningState: LearningState;
   currentLetters: Letter[]
-  currentExercise: ExercisePage<any>[],
+  currentExercise: ExercisePage[],
   currentPage: number
 }
 
@@ -44,7 +46,29 @@ export const ExerciseStore = signalStore(
       resetApp: () => patchState(store, () => initialState)
     })
   ),
-  withStorage('appState', () => localStorage)
+  withHooks({
+    onInit(store) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null');
+        if (saved) {
+          // Old saves stored a single letter on intro pages instead of an array.
+          saved.currentExercise?.forEach((page: ExercisePage) => page.letters = [page.letters].flat());
+          const keys = Object.keys(getState(store)).filter(key => saved[key] !== undefined);
+          patchState(store, Object.fromEntries(keys.map(key => [key, saved[key]])));
+        }
+      } catch (e) {
+        console.error('Could not load saved progress', e); // corrupt data or storage blocked: start fresh
+      }
+      effect(() => {
+        const state = getState(store);
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(state));
+        } catch (e) {
+          console.error('Could not save progress', e);
+        }
+      });
+    }
+  })
 );
 
 export function startExerciseState(state: ExerciseState): ExerciseState {
@@ -61,7 +85,7 @@ export function startExerciseState(state: ExerciseState): ExerciseState {
   newState.currentExercise = newState.currentLetters.filter(
     letter => timesLearned(state, letter) === 0
   ).map(
-    neverLearnedLetter => ({type: ExerciseType.IntroduceLetter, letters: neverLearnedLetter})
+    neverLearnedLetter => ({type: ExerciseType.IntroduceLetter, letters: [neverLearnedLetter]})
   );
   // Then a round of capitals
   newState.currentExercise.push({type: ExerciseType.MatchCapitals, letters: newState.currentLetters});

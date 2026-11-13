@@ -12,7 +12,6 @@
   "dependencies": {
     "@angular/core": "^20.3.3",
     "@angular/platform-browser": "^20.3.3",
-    "@larscom/ngrx-signals-storage": "4.0.2",
     "@ngrx/signals": "^20.0.1"
   },
   "devDependencies": {

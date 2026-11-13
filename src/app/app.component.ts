@@ -19,7 +19,6 @@ import {MatchingExcercise} from "./component/exercises/matching-excercise/matchi
 export class AppComponent {
   protected readonly store = inject(ExerciseStore);
   exerciseType = ExerciseType;
-  array = Array;
 
   public onStartButtonClicked() {
     this.store.exerciseStart();

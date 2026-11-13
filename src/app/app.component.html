@@ -6,15 +6,14 @@
   <p>Oefening {{ currentPage + 1 }} van {{ currentExercise.length }}</p>
   @if (exercisePage) {
     @switch (exercisePage.type) {
-      <!-- unnecessary array conversions to please the compiler -->
       @case (exerciseType.IntroduceLetter) {
         <app-introduction-exercise
-          [letter]="array.isArray(exercisePage.letters) ? exercisePage.letters[0] : exercisePage.letters"
+          [letter]="exercisePage.letters[0]"
           (exerciseFinished)="onExerciseFinished()"></app-introduction-exercise>
       }
       @default {
         <app-matching-excercise
-          [questions]="array.isArray(exercisePage.letters) ? exercisePage.letters : [exercisePage.letters]"
+          [questions]="exercisePage.letters"
           [matchCapitals]="exercisePage.type === exerciseType.MatchCapitals"
           (exerciseFinished)="onExerciseFinished()"></app-matching-excercise>
       }

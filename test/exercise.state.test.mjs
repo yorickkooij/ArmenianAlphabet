@@ -1,5 +1,5 @@
 // Run with `npm test`: esbuild bundles the TypeScript, node:test runs it.
-import '@angular/compiler'; // the store's imports need JIT outside an Angular build
+import '@angular/compiler'; // signalStore needs JIT outside an Angular build
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { initialState, startExerciseState, finishedExerciseState, maxTimesLearned } from '../src/app/state/exercise.state.ts';

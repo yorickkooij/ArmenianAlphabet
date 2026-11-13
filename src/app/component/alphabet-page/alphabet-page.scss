@@ -5,18 +5,14 @@ h1 {
   letter-spacing: 0.5px;
 }
 
+// Centred block of 6rem tiles, at most 10 per row, last row left-aligned.
 .alphabet-container {
   box-sizing: border-box;
-  display: flex;
-  flex-flow: row wrap;
-  justify-content: left;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 6rem);
+  justify-content: center;
   gap: 0.5rem;
-
-  app-letter {
-    width: 6rem;
-  }
+  max-width: 65.5rem;
+  margin: 0 auto;
+  padding: 0 0.5rem;
 }
